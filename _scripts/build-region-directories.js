@@ -384,7 +384,7 @@ function jsonLD(sido, sigungu, total, url, slug, sidoSlug) {
   const place = {
     "@context": "https://schema.org",
     "@type": "Place",
-    "name": `${sido} ${sigungu} 요양시설 디렉토리`,
+    "name": `${sido} ${sigungu} 요양보호사 구인구직`,
     "description": `${sido} ${sigungu} 지역 장기요양기관 ${total}곳 정보 및 채용공고`,
     "url": url,
     "address": { "@type": "PostalAddress", "addressRegion": sido, "addressLocality": sigungu, "addressCountry": "KR" }
@@ -403,8 +403,14 @@ function jsonLD(sido, sigungu, total, url, slug, sidoSlug) {
 }
 
 function buildSigunguPage({ sido, sigungu, slug, total, care, home, day, other, careList, homeList, dayList, otherList, neighbors, regionJobs = [] }) {
-  const title = `${sido} ${sigungu} 요양보호사 일자리 · 요양시설 디렉토리`;
-  const desc = `${sido} ${sigungu} 지역 장기요양기관 ${total}곳. 요양원 ${care}곳, 방문요양 ${home}곳, 주야간보호 ${day}곳.`;
+  // 제목에 쓰는 말은 네이버 실측 검색어에서 가져왔다(2026-11-30, 최근 7일 상위 30 중 17개가
+  // "지역명 + 구인/구직/일자리/모집" 형태). 예: 영등포구요양보호사구직 · 송파구 요양보호사구인 ·
+  // 관악구시설요양보호사모집 · 홍성요양보호사일자리 · 부산동래구 요양원요양보호사 구인.
+  // 그런데 기존 제목엔 "일자리"뿐이고 구인·구직·모집이 한 번도 안 들어가 있었다.
+  // 중랑구가 248노출에 CTR 1.6% 였던 이유로 보인다(뜨긴 뜨는데 검색어가 제목에 없음).
+  // "디렉토리"는 아무도 검색하지 않아 뺐다.
+  const title = `${sido} ${sigungu} 요양보호사 구인구직 — 요양원·방문요양 ${total}곳 일자리`;
+  const desc = `${sido} ${sigungu} 요양보호사 구인·구직 정보. 지역 장기요양기관 ${total}곳 — 요양원 ${care}곳, 방문요양 ${home}곳, 주야간보호 ${day}곳의 위치와 채용 공고를 한눈에 확인하세요.`;
   const url = `https://yositong.com/regions/${slug}`;
   const sidoSlug = getSidoSlug(sido);
 
@@ -427,8 +433,8 @@ ${jsonLD(sido, sigungu, total, url, slug, sidoSlug)}
 </head><body>
 ${nav()}
 <section class="region-hero"><div class="region-hero-inner">
-<h1>${sido} ${sigungu} 요양시설 디렉토리</h1>
-<p>${sido} ${sigungu} 지역 장기요양기관 총 ${total.toLocaleString()}곳의 시설 정보를 확인하세요.</p>
+<h1>${sido} ${sigungu} 요양보호사 구인구직</h1>
+<p>${sido} ${sigungu} 지역 장기요양기관 총 ${total.toLocaleString()}곳. 집 근처 요양원·방문요양센터를 찾아보세요.</p>
 <div class="region-stats">
 <div class="region-stat"><div class="num">${total.toLocaleString()}</div><div class="label">전체 시설</div></div>
 <div class="region-stat"><div class="num">${care.toLocaleString()}</div><div class="label">요양원</div></div>
@@ -478,8 +484,8 @@ function he(s){var d=document.createElement('div');d.textContent=s;return d.inne
 }
 
 function buildSidoPage({ sido, sidoSlug, sigungus, totalAll }) {
-  const title = `${sido} 요양시설 디렉토리 - 시군구별 요양기관 안내`;
-  const desc = `${sido} 지역 장기요양기관 총 ${totalAll.toLocaleString()}곳. 시군구별 요양원, 방문요양, 주야간보호 시설 현황을 확인하세요.`;
+  const title = `${sido} 요양보호사 구인구직 — 시군구별 요양원·방문요양 일자리`;
+  const desc = `${sido} 요양보호사 구인·구직 정보. 지역 장기요양기관 총 ${totalAll.toLocaleString()}곳을 시군구별로 정리했습니다. 내 동네 요양원·방문요양·주야간보호를 골라 보세요.`;
   const url = `https://yositong.com/regions/${sidoSlug}`;
 
   const cards = sigungus.map(r => `<a href="/regions/${r.slug}" class="sido-card"><h3>${r.sigungu}</h3><div class="sg-count">요양원 ${r.care} · 방문요양 ${r.home} · 주야간보호 ${r.day} — 총 ${r.total}곳</div></a>`).join('\n');
@@ -502,7 +508,7 @@ function buildSidoPage({ sido, sidoSlug, sigungus, totalAll }) {
 </head><body>
 ${nav()}
 <section class="region-hero"><div class="region-hero-inner">
-<h1>${sido} 요양시설 디렉토리</h1>
+<h1>${sido} 요양보호사 구인구직</h1>
 <p>${sido} 지역 장기요양기관 총 ${totalAll.toLocaleString()}곳 · ${sigungus.length}개 시군구</p>
 <div class="region-stats">
 <div class="region-stat"><div class="num">${totalAll.toLocaleString()}</div><div class="label">전체 시설</div></div>
@@ -527,7 +533,7 @@ ${footer()}
 // /regions 허브 — 전국 시군구 전체 목록
 // ═══════════════════════════════════
 function buildRegionsHub({ sidoGroups }) {
-  const title = '지역별 요양보호사 일자리 · 요양시설 디렉토리';
+  const title = '지역별 요양보호사 구인구직 — 전국 시군구 요양원·방문요양 일자리';
   const desc = '전국 17개 시도 시군구별 요양보호사 일자리와 장기요양기관(요양원·방문요양·주야간보호) 현황을 한눈에. 내 지역을 골라 바로 확인하세요.';
   const url = 'https://yositong.com/regions';
 
@@ -589,7 +595,7 @@ function buildRegionsHub({ sidoGroups }) {
 </head><body>
 ${nav()}
 <section class="region-hero"><div class="region-hero-inner">
-<h1>지역별 요양보호사 일자리</h1>
+<h1>지역별 요양보호사 구인구직</h1>
 <p>전국 ${sidoList.length}개 시도 · ${sigunguCount}개 시군구 · 장기요양기관 ${grandTotal.toLocaleString()}곳</p>
 <div class="region-stats">
 <div class="region-stat"><div class="num">${sidoList.length}</div><div class="label">시도</div></div>
