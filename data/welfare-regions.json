@@ -2,7 +2,7 @@
  "sido": [
   {
    "name": "서울",
-   "count": 105
+   "count": 112
   },
   {
    "name": "경기",
@@ -10,38 +10,38 @@
   },
   {
    "name": "부산",
-   "count": 19
-  },
-  {
-   "name": "강원",
-   "count": 10
+   "count": 22
   },
   {
    "name": "광주",
-   "count": 8
+   "count": 9
   },
   {
    "name": "전북",
-   "count": 7
+   "count": 8
   },
   {
-   "name": "충북",
+   "name": "강원",
    "count": 6
   },
   {
-   "name": "충남",
-   "count": 4
-  },
-  {
-   "name": "경북",
-   "count": 2
-  },
-  {
    "name": "대구",
-   "count": 2
+   "count": 5
   },
   {
    "name": "대전",
+   "count": 4
+  },
+  {
+   "name": "충북",
+   "count": 4
+  },
+  {
+   "name": "충남",
+   "count": 3
+  },
+  {
+   "name": "경북",
    "count": 2
   },
   {
@@ -61,5 +61,5 @@
    "count": 1
   }
  ],
- "updatedAt": "2026-12-01T01:48:05.502Z"
+ "updatedAt": "2026-12-02T01:48:06.096Z"
 }
