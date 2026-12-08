@@ -137,7 +137,10 @@ for (const sido of SIDO_ORDER) {
   const sigungus = (sidoGroups[sido] || []).sort((a, b) => b.total - a.total);
   const totalAll = sigungus.reduce((s, r) => s + r.total, 0);
 
-  const html = buildSidoPage({ sido, sidoSlug, sigungus, totalAll });
+  // 시도 전체 공고를 모아 넘긴다. 2026-12-08 까지 시도 페이지는 시군구 카드만 있는
+  // 452~1,234자짜리 껍데기였고, 네이버에서 "대전 요양보호사 구직" 185노출 CTR 0.5% 였다.
+  const sidoJobs = welfareJobsList.filter(j => j.sido === sido);
+  const html = buildSidoPage({ sido, sidoSlug, sigungus, totalAll, sidoJobs });
   writeFileSync(resolve(dirPath, 'index.html'), html, 'utf8');
   sidoCreated++;
 }
@@ -483,7 +486,7 @@ function he(s){var d=document.createElement('div');d.textContent=s;return d.inne
 </script></body></html>`;
 }
 
-function buildSidoPage({ sido, sidoSlug, sigungus, totalAll }) {
+function buildSidoPage({ sido, sidoSlug, sigungus, totalAll, sidoJobs = [] }) {
   const title = `${sido} 요양보호사 구인구직 — 시군구별 요양원·방문요양 일자리`;
   const desc = `${sido} 요양보호사 구인·구직 정보. 지역 장기요양기관 총 ${totalAll.toLocaleString()}곳을 시군구별로 정리했습니다. 내 동네 요양원·방문요양·주야간보호를 골라 보세요.`;
   const url = `https://yositong.com/regions/${sidoSlug}`;
@@ -517,13 +520,33 @@ ${nav()}
 <div class="region-stat"><div class="num">${sigungus.reduce((s,r)=>s+r.day,0).toLocaleString()}</div><div class="label">주야간보호</div></div>
 </div></div></section>
 <main class="main-content">
+${sidoJobs.length ? `<section class="jobs-live">
+<h2>${sido} 구인공고 <span class="jobs-live-n">${sidoJobs.length}건</span></h2>
+<p class="jobs-live-note">공공데이터로 들어오는 사회복지시설 공고입니다. 건수 자체는 워크넷이나 요양 전문 구인 사이트가 훨씬 많으니, 아래 시설 목록에서 집 근처 기관을 찾아 직접 전화해 보는 쪽이 빠를 수 있습니다.</p>
+<div class="job-cards">${renderJobs(sidoJobs)}</div>
+</section>` : ''}
+
 <h2 style="font-size:22px;font-weight:700;margin:0 0 20px">${sido} 시군구별 시설 현황</h2>
 <div class="sido-grid">${cards}</div>
-<div class="neighbors" style="margin-top:48px"><h2>다른 시도 보기</h2><div class="neighbor-links">${otherSidos}</div></div>
+
 <div class="seo-block">
-<h2>${sido} 요양보호사 취업 및 시설 안내</h2>
-<p>${sido} 지역에는 ${sigungus.length}개 시군구에 총 ${totalAll.toLocaleString()}곳의 장기요양기관이 운영되고 있습니다. 지역별 시설 유형과 채용 현황을 비교하여 나에게 맞는 일자리를 찾아보세요.</p>
-</div></main>
+<h2>${sido}에서 요양보호사 일자리 찾는 법</h2>
+<p>${sido} 지역에는 ${sigungus.length}개 시군구에 장기요양기관이 총 <strong>${totalAll.toLocaleString()}곳</strong> 있습니다. 요양원 ${sigungus.reduce((s,r)=>s+r.care,0).toLocaleString()}곳, 방문요양 ${sigungus.reduce((s,r)=>s+r.home,0).toLocaleString()}곳, 주야간보호 ${sigungus.reduce((s,r)=>s+r.day,0).toLocaleString()}곳입니다.</p>
+<p>시설이 많은 곳부터 보시려면 ${sigungus.slice(0,3).map(r=>`<a href="/regions/${r.slug}">${r.sigungu}(${r.total.toLocaleString()}곳)</a>`).join(', ')} 순입니다. 다만 <strong>집에서 가까운 곳</strong>이 오래 다니기에는 더 중요합니다. 특히 방문요양은 이동 시간이 무급인 경우가 많아 거리가 곧 시급입니다(<a href="/방문요양-시급-vs-요양원-월급-비교">시급 vs 월급 비교</a>).</p>
+<p>같은 자격증이어도 요양원·방문요양·주야간보호는 하루가 전혀 다릅니다. 어디가 몸이 힘들고 어디가 소득이 흔들리는지는 <a href="/요양보호사-업무강도-실제로-어떨까-현장-목소리로">하는 일과 업무강도 비교</a>에 정리했습니다. 지원 전에 <a href="/요양보호사-이력서-쓰는법">이력서 예시</a>와 <a href="/요양보호사-면접-질문-답변">면접 질문 12개</a>를 먼저 보시면 좋습니다.</p>
+</div>
+
+<div class="region-faq">
+<h2>${sido} 요양보호사 자주 묻는 질문</h2>
+<details class="faq-item"><summary>${sido} 요양보호사 시급은 얼마인가요?</summary><p>근무처에 따라 갈립니다. 방문요양은 시급 15,500~17,500원대, 요양원 정규직은 월급제로 세전 230만~280만원이 흔한 구간입니다. 2027년 최저임금이 10,700원(월 209시간 환산 223만 6,300원)이라 요양원 기본급 하단이 여기에 연동되는 경우가 많습니다. 자세한 계산은 <a href="/요양보호사-월급-실수령액-근무처별-정리">월급 실수령액</a>을 보세요.</p></details>
+<details class="faq-item"><summary>${sido}에서 요양보호사 구인공고는 어디서 보나요?</summary><p>위 공고 영역에 ${sido} 지역 공고를 표시합니다. 다만 공공데이터로 들어오는 사회복지시설 공고라 건수가 많지 않습니다. 공고 수만 놓고 보면 워크넷이나 요양 전문 구인 사이트가 훨씬 많으니, 이 페이지는 <strong>우리 동네에 어떤 기관이 있는지</strong> 파악하는 데 쓰고 관심 가는 곳에 직접 전화해 보는 쪽이 빠릅니다.</p></details>
+<details class="faq-item"><summary>자격증이 없어도 지원할 수 있나요?</summary><p>요양보호사로 일하려면 자격증이 필요합니다. 신규자는 320시간(이론 126·실기 114·현장실습 80)을 이수하고 국가시험에 합격해야 합니다. 사회복지사·간호조무사 자격이 있으면 40~50시간으로 줄어듭니다. 교육비는 국민내일배움카드로 상당 부분 지원받을 수 있습니다(<a href="/내일배움카드-요양보호사-신청-방법">요양보호사 국비지원</a>).</p></details>
+<details class="faq-item"><summary>${sido} 어느 시군구에 일자리가 많나요?</summary><p>시설 수가 많은 곳이 일자리도 많은 편입니다. ${sido}에서는 ${sigungus.slice(0,3).map(r=>`${r.sigungu} ${r.total.toLocaleString()}곳`).join(', ')} 순입니다. 다만 경쟁도 같이 많으니, 집에서 가까운 중소 규모 기관을 함께 보시는 편이 낫습니다.</p></details>
+<details class="faq-item"><summary>50대·60대도 취업이 되나요?</summary><p>됩니다. 요양보호사는 중장년층이 주력인 직종이고 국민내일배움카드도 연령 상한이 없습니다. 다만 첫 직장을 체력에 맞게 고르는 것이 오래 다니는 데 결정적입니다(<a href="/50대-60대-요양보호사-취업-가이드">50대·60대 취업 가이드</a>).</p></details>
+</div>
+
+<div class="neighbors" style="margin-top:48px"><h2>다른 시도 보기</h2><div class="neighbor-links">${otherSidos}</div></div>
+</main>
 ${footer()}
 </body></html>`;
 }
