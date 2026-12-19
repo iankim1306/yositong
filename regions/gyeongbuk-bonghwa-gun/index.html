@@ -73,6 +73,15 @@
 .seo-block h2{font-size:20px;margin:0 0 12px}.seo-block p{color:var(--ink-2);font-size:15px;line-height:1.8;margin:0 0 12px}
 .show-more-btn{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-align:center;margin-top:16px;transition:all .15s}
 .show-more-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dong-block{margin:32px 0 8px}
+.dong-block h2{font-size:20px;margin:0 0 8px}
+.dong-lead{font-size:15px;line-height:1.7;color:var(--ink-2);margin:0 0 16px}
+.dong-links{display:flex;flex-wrap:wrap;gap:8px}
+.dong-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s;font-family:inherit}
+.dong-chip:hover{border-color:var(--accent);color:var(--accent)}
+.dong-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.dong-chip.active .nb-count{color:rgba(255,255,255,.85)}
+.dong-empty{padding:24px 0;color:var(--ink-2);font-size:15px;text-align:center}
 .sido-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .sido-card{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .2s;text-decoration:none;color:inherit;display:block}
 .sido-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.05)}
@@ -118,6 +127,14 @@
 <a href="/contact/#job-post" class="jobs-cta-btn">구인공고 무료 등록하기</a>
 <p class="jobs-cta-note">등록은 무료이며, 검토 후 해당 지역 페이지에 게시됩니다. 사업자등록이나 회원가입 없이 신청하실 수 있습니다.</p>
 </section>
+<div class="dong-block">
+<h2>봉화군 읍·면·동별 요양보호사 일자리</h2>
+<p class="dong-lead">출퇴근 거리가 곧 시급입니다. 특히 방문요양은 이동 시간이 무급인 경우가 많아, <strong>봉화군 안에서도 집에서 가까운 동네</strong>부터 보는 쪽이 빠릅니다. 동네를 누르면 그곳 기관만 남습니다.</p>
+<div class="dong-links">
+<button class="dong-chip active" data-dong="">봉화군 전체 <span class="nb-count">17곳</span></button>
+<button class="dong-chip" data-dong="봉화읍">봉화읍 <span class="nb-count">11곳</span></button><button class="dong-chip" data-dong="춘양면">춘양면 <span class="nb-count">5곳</span></button><button class="dong-chip" data-dong="법전면">법전면 <span class="nb-count">1곳</span></button>
+</div>
+</div>
 <div class="tab-bar" id="tab-bar">
 <button class="tab-btn active" data-tab="care">요양원 (5)</button>
 <button class="tab-btn" data-tab="home">방문요양 (8)</button>
@@ -166,8 +183,30 @@
 (function(){
 var tabBar=document.getElementById('tab-bar');
 tabBar.addEventListener('click',function(e){var b=e.target.closest('.tab-btn');if(!b)return;tabBar.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});document.getElementById('tab-'+b.dataset.tab).classList.add('active')});
-var allF={"care":[{"code":"14792000001","name":"봉화요양원","address":"경상북도 봉화군 법전면 갈방길  33-15 (법전면)","designatedDate":"20080522","typeNames":["노인요양시설","치매전담실(가형)"],"primarySlug":"care"},{"code":"14792000016","name":"봉화유리요양원","address":"경상북도 봉화군 봉화읍 문수로  60 (봉화읍)","designatedDate":"20090703","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14792000023","name":"봉화노인복지센터","address":"경상북도 봉화군 봉화읍 솔안2길  23 (봉화읍)","designatedDate":"20100723","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14792000032","name":"봉화효심요양원","address":"경상북도 봉화군 봉화읍 봉화로  1133 (봉화읍)","designatedDate":"20120209","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14792000038","name":"햇살찬요양원","address":"경상북도 봉화군 춘양면 한티로  226 (춘양면)","designatedDate":"20161110","typeNames":["노인요양시설"],"primarySlug":"care"}],"home":[{"code":"24792000045","name":"봉화돌봄센터","address":"경상북도 봉화군 봉화읍 교촌길  9 (봉화읍)","designatedDate":"20200901","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000047","name":"명진재가복지센터","address":"경상북도 봉화군 춘양면 의양로  106-1 1층 (춘양면)","designatedDate":"20220106","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000048","name":"명성재가복지센터","address":"경상북도 봉화군 춘양면 의양로  96 (춘양면)","designatedDate":"20220323","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000049","name":"효자재가복지센터","address":"경상북도 봉화군 봉화읍 내성로  105 2층 (봉화읍)","designatedDate":"20230406","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000050","name":"경북사랑방문간호센터","address":"경상북도 봉화군 봉화읍 신시장1길  11-7 나동1층4호 (봉화읍)","designatedDate":"20240523","typeNames":["방문간호"],"primarySlug":"home"},{"code":"34792000042","name":"경북노인복지센터","address":"경상북도 봉화군 춘양면 의양로  48-1 (춘양면)","designatedDate":"20180601","typeNames":["방문요양"],"primarySlug":"home"},{"code":"34792000043","name":"혜원재가복지센터","address":"경상북도 봉화군 봉화읍 내성로  10 101호 (봉화읍)","designatedDate":"20190114","typeNames":["방문요양"],"primarySlug":"home"},{"code":"34792000044","name":"효심재가센터","address":"경상북도 봉화군 봉화읍 보밑길  21 201호-202호 (봉화읍)","designatedDate":"20190121","typeNames":["방문요양"],"primarySlug":"home"}],"day":[{"code":"24792000025","name":"봉화노인복지센터","address":"경상북도 봉화군 봉화읍 솔안2길  23 (봉화읍)","designatedDate":"20100723","typeNames":["주야간보호","주야간보호 내 치매전담"],"primarySlug":"day"},{"code":"34792000039","name":"햇살찬재가복지센터","address":"경상북도 봉화군 춘양면 한티로  226 (춘양면)","designatedDate":"20161110","typeNames":["주야간보호"],"primarySlug":"day"}],"other":[{"code":"34792000007","name":"봉화의료용품전문점","address":"경상북도 봉화군 봉화읍 봉화로  1129 (봉화읍)","designatedDate":"20080707","typeNames":[],"primarySlug":"other"},{"code":"34792000036","name":"봉화종합의료기","address":"경상북도 봉화군 봉화읍 내성로1길  51-1 (봉화읍)","designatedDate":"20140402","typeNames":["복지용구"],"primarySlug":"other"}]};
-document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab,l=allF[t]||[],c=document.querySelector('#tab-'+t+' .fclt-list');c.innerHTML=l.map(function(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}).join('');this.remove()})});
+var allF={"care":[{"code":"14792000001","name":"봉화요양원","dong":"법전면","address":"경상북도 봉화군 법전면 갈방길  33-15 (법전면)","designatedDate":"20080522","typeNames":["노인요양시설","치매전담실(가형)"],"primarySlug":"care"},{"code":"14792000016","name":"봉화유리요양원","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 문수로  60 (봉화읍)","designatedDate":"20090703","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14792000023","name":"봉화노인복지센터","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 솔안2길  23 (봉화읍)","designatedDate":"20100723","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14792000032","name":"봉화효심요양원","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 봉화로  1133 (봉화읍)","designatedDate":"20120209","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14792000038","name":"햇살찬요양원","dong":"춘양면","address":"경상북도 봉화군 춘양면 한티로  226 (춘양면)","designatedDate":"20161110","typeNames":["노인요양시설"],"primarySlug":"care"}],"home":[{"code":"24792000045","name":"봉화돌봄센터","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 교촌길  9 (봉화읍)","designatedDate":"20200901","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000047","name":"명진재가복지센터","dong":"춘양면","address":"경상북도 봉화군 춘양면 의양로  106-1 1층 (춘양면)","designatedDate":"20220106","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000048","name":"명성재가복지센터","dong":"춘양면","address":"경상북도 봉화군 춘양면 의양로  96 (춘양면)","designatedDate":"20220323","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000049","name":"효자재가복지센터","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 내성로  105 2층 (봉화읍)","designatedDate":"20230406","typeNames":["방문요양"],"primarySlug":"home"},{"code":"24792000050","name":"경북사랑방문간호센터","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 신시장1길  11-7 나동1층4호 (봉화읍)","designatedDate":"20240523","typeNames":["방문간호"],"primarySlug":"home"},{"code":"34792000042","name":"경북노인복지센터","dong":"춘양면","address":"경상북도 봉화군 춘양면 의양로  48-1 (춘양면)","designatedDate":"20180601","typeNames":["방문요양"],"primarySlug":"home"},{"code":"34792000043","name":"혜원재가복지센터","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 내성로  10 101호 (봉화읍)","designatedDate":"20190114","typeNames":["방문요양"],"primarySlug":"home"},{"code":"34792000044","name":"효심재가센터","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 보밑길  21 201호-202호 (봉화읍)","designatedDate":"20190121","typeNames":["방문요양"],"primarySlug":"home"}],"day":[{"code":"24792000025","name":"봉화노인복지센터","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 솔안2길  23 (봉화읍)","designatedDate":"20100723","typeNames":["주야간보호","주야간보호 내 치매전담"],"primarySlug":"day"},{"code":"34792000039","name":"햇살찬재가복지센터","dong":"춘양면","address":"경상북도 봉화군 춘양면 한티로  226 (춘양면)","designatedDate":"20161110","typeNames":["주야간보호"],"primarySlug":"day"}],"other":[{"code":"34792000007","name":"봉화의료용품전문점","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 봉화로  1129 (봉화읍)","designatedDate":"20080707","typeNames":[],"primarySlug":"other"},{"code":"34792000036","name":"봉화종합의료기","dong":"봉화읍","address":"경상북도 봉화군 봉화읍 내성로1길  51-1 (봉화읍)","designatedDate":"20140402","typeNames":["복지용구"],"primarySlug":"other"}]};
+var TABNAME={care:'요양원',home:'방문요양',day:'주야간보호',other:'기타'};
+function card(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}
+document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab;document.querySelector('#tab-'+t+' .fclt-list').innerHTML=(allF[t]||[]).map(card).join('');this.remove()})});
+/* 읍면동 칩: 시설 목록이 allF 로 통째로 들어와 있으니 거르기만 하면 된다.
+   탭 숫자도 같이 갈아 줘야 '방문요양 (183)' 인데 3개만 보이는 꼴이 안 난다. */
+var chips=document.querySelectorAll('.dong-chip');
+chips.forEach(function(btn){btn.addEventListener('click',function(){
+var d=this.dataset.dong;
+chips.forEach(function(x){x.classList.remove('active')});this.classList.add('active');
+['care','home','day','other'].forEach(function(t){
+var box=document.querySelector('#tab-'+t+' .fclt-list');if(!box)return;
+var l=(allF[t]||[]).filter(function(f){return !d||f.dong===d});
+box.innerHTML=l.length?l.map(card).join(''):'<p class="dong-empty">'+he(d||'')+'에는 '+TABNAME[t]+'이(가) 없습니다.</p>';
+var tb=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(tb)tb.textContent=TABNAME[t]+' ('+l.length+')';
+var sm=document.querySelector('#tab-'+t+' .show-more-btn');if(sm)sm.remove();
+});
+/* 비어 있지 않은 첫 탭으로 옮겨 준다. 안 그러면 요양원 0곳인 동네를 눌렀을 때
+   빈 화면만 보이고 방문요양 15곳이 있는 줄 모른다. */
+var cur=document.querySelector('.tab-btn.active');
+if(cur&&((allF[cur.dataset.tab]||[]).filter(function(f){return !d||f.dong===d}).length===0)){
+var hit=['care','home','day','other'].filter(function(t){return (allF[t]||[]).filter(function(f){return !d||f.dong===d}).length>0})[0];
+if(hit){var b=document.querySelector('.tab-btn[data-tab="'+hit+'"]');if(b)b.click()}}
+})});
 function he(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 })();
 </script></body></html>

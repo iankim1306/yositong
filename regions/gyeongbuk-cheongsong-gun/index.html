@@ -73,6 +73,15 @@
 .seo-block h2{font-size:20px;margin:0 0 12px}.seo-block p{color:var(--ink-2);font-size:15px;line-height:1.8;margin:0 0 12px}
 .show-more-btn{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-align:center;margin-top:16px;transition:all .15s}
 .show-more-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dong-block{margin:32px 0 8px}
+.dong-block h2{font-size:20px;margin:0 0 8px}
+.dong-lead{font-size:15px;line-height:1.7;color:var(--ink-2);margin:0 0 16px}
+.dong-links{display:flex;flex-wrap:wrap;gap:8px}
+.dong-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s;font-family:inherit}
+.dong-chip:hover{border-color:var(--accent);color:var(--accent)}
+.dong-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.dong-chip.active .nb-count{color:rgba(255,255,255,.85)}
+.dong-empty{padding:24px 0;color:var(--ink-2);font-size:15px;text-align:center}
 .sido-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .sido-card{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .2s;text-decoration:none;color:inherit;display:block}
 .sido-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.05)}
@@ -118,6 +127,14 @@
 <a href="/contact/#job-post" class="jobs-cta-btn">구인공고 무료 등록하기</a>
 <p class="jobs-cta-note">등록은 무료이며, 검토 후 해당 지역 페이지에 게시됩니다. 사업자등록이나 회원가입 없이 신청하실 수 있습니다.</p>
 </section>
+<div class="dong-block">
+<h2>청송군 읍·면·동별 요양보호사 일자리</h2>
+<p class="dong-lead">출퇴근 거리가 곧 시급입니다. 특히 방문요양은 이동 시간이 무급인 경우가 많아, <strong>청송군 안에서도 집에서 가까운 동네</strong>부터 보는 쪽이 빠릅니다. 동네를 누르면 그곳 기관만 남습니다.</p>
+<div class="dong-links">
+<button class="dong-chip active" data-dong="">청송군 전체 <span class="nb-count">16곳</span></button>
+<button class="dong-chip" data-dong="청송읍">청송읍 <span class="nb-count">7곳</span></button><button class="dong-chip" data-dong="안덕면">안덕면 <span class="nb-count">3곳</span></button><button class="dong-chip" data-dong="진보면">진보면 <span class="nb-count">2곳</span></button><button class="dong-chip" data-dong="현동면">현동면 <span class="nb-count">2곳</span></button><button class="dong-chip" data-dong="부남면">부남면 <span class="nb-count">1곳</span></button><button class="dong-chip" data-dong="현서면">현서면 <span class="nb-count">1곳</span></button>
+</div>
+</div>
 <div class="tab-bar" id="tab-bar">
 <button class="tab-btn active" data-tab="care">요양원 (5)</button>
 <button class="tab-btn" data-tab="home">방문요양 (2)</button>
@@ -165,8 +182,30 @@
 (function(){
 var tabBar=document.getElementById('tab-bar');
 tabBar.addEventListener('click',function(e){var b=e.target.closest('.tab-btn');if(!b)return;tabBar.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});document.getElementById('tab-'+b.dataset.tab).classList.add('active')});
-var allF={"care":[{"code":"14775000001","name":"경북작은자의집","address":"경상북도 청송군 현동면 개일월매길  351 (현동면)","designatedDate":"20080529","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000008","name":"아름다운실버타운","address":"경상북도 청송군 청송읍 길안청송로  1692-29 (청송읍)","designatedDate":"20081224","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000016","name":"청송보현요양원","address":"경상북도 청송군 안덕면 안현로  654 (안덕면)","designatedDate":"20090424","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000022","name":"청송국민노인요양원","address":"경상북도 청송군 청송읍 논시골로  179 (청송읍)","designatedDate":"20100609","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000030","name":"태양의집","address":"경상북도 청송군 청송읍 주왕산로  7-286 (청송읍)","designatedDate":"20130409","typeNames":["노인요양시설","치매전담실(가형)"],"primarySlug":"care"}],"home":[{"code":"24775000042","name":"진보행복재가센터 주식회사","address":"경상북도 청송군 진보면 진보로  118-3 (진보면)","designatedDate":"20231023","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"34775000026","name":"참사랑노인복지센터","address":"경상북도 청송군 진보면 진안동4길  1 (진보면)","designatedDate":"20110927","typeNames":["방문요양","방문목욕"],"primarySlug":"home"}],"day":[{"code":"24775000007","name":"작은자재가노인복지센터","address":"경상북도 청송군 현동면 개일월매길  351 (현동면)","designatedDate":"20080724","typeNames":["주야간보호"],"primarySlug":"day"},{"code":"24775000025","name":"수달래효원 노인복지센터","address":"경상북도 청송군 청송읍 길안청송로  1692-29 (청송읍)","designatedDate":"20101229","typeNames":["방문요양","주야간보호"],"primarySlug":"day"},{"code":"24775000035","name":"청송보현재가노인복지센터","address":"경상북도 청송군 안덕면 안현로  654 (안덕면)","designatedDate":"20161012","typeNames":["주야간보호"],"primarySlug":"day"},{"code":"24775000043","name":"새현서노인복지센터","address":"경상북도 청송군 현서면 금성현서로  2481 (현서면)","designatedDate":"20231025","typeNames":["방문요양","방문목욕","주야간보호"],"primarySlug":"day"},{"code":"34775000031","name":"청송노인복지센터","address":"경상북도 청송군 청송읍 휴양단지길  36 (청송읍)","designatedDate":"20130905","typeNames":["방문요양","방문목욕","주야간보호"],"primarySlug":"day"}],"other":[{"code":"24775000023","name":"청송국민노인복지센터","address":"경상북도 청송군 청송읍 논시골로  179 (청송읍)","designatedDate":"20100609","typeNames":[],"primarySlug":"other"},{"code":"24775000037","name":"청송농업협동조합솔빛아름재가노인복지센터","address":"경상북도 청송군 청송읍 중앙로  240 지하1층 (청송읍)","designatedDate":"20180417","typeNames":[],"primarySlug":"other"},{"code":"24775000041","name":"신비의료기","address":"경상북도 청송군 부남면 대전로  173 (부남면)","designatedDate":"20230210","typeNames":["복지용구"],"primarySlug":"other"},{"code":"34775000028","name":"한마음방문요양센터","address":"경상북도 청송군 안덕면 성덕댐로  1719 (안덕면)","designatedDate":"20121017","typeNames":[],"primarySlug":"other"}]};
-document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab,l=allF[t]||[],c=document.querySelector('#tab-'+t+' .fclt-list');c.innerHTML=l.map(function(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}).join('');this.remove()})});
+var allF={"care":[{"code":"14775000001","name":"경북작은자의집","dong":"현동면","address":"경상북도 청송군 현동면 개일월매길  351 (현동면)","designatedDate":"20080529","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000008","name":"아름다운실버타운","dong":"청송읍","address":"경상북도 청송군 청송읍 길안청송로  1692-29 (청송읍)","designatedDate":"20081224","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000016","name":"청송보현요양원","dong":"안덕면","address":"경상북도 청송군 안덕면 안현로  654 (안덕면)","designatedDate":"20090424","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000022","name":"청송국민노인요양원","dong":"청송읍","address":"경상북도 청송군 청송읍 논시골로  179 (청송읍)","designatedDate":"20100609","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14775000030","name":"태양의집","dong":"청송읍","address":"경상북도 청송군 청송읍 주왕산로  7-286 (청송읍)","designatedDate":"20130409","typeNames":["노인요양시설","치매전담실(가형)"],"primarySlug":"care"}],"home":[{"code":"24775000042","name":"진보행복재가센터 주식회사","dong":"진보면","address":"경상북도 청송군 진보면 진보로  118-3 (진보면)","designatedDate":"20231023","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"34775000026","name":"참사랑노인복지센터","dong":"진보면","address":"경상북도 청송군 진보면 진안동4길  1 (진보면)","designatedDate":"20110927","typeNames":["방문요양","방문목욕"],"primarySlug":"home"}],"day":[{"code":"24775000007","name":"작은자재가노인복지센터","dong":"현동면","address":"경상북도 청송군 현동면 개일월매길  351 (현동면)","designatedDate":"20080724","typeNames":["주야간보호"],"primarySlug":"day"},{"code":"24775000025","name":"수달래효원 노인복지센터","dong":"청송읍","address":"경상북도 청송군 청송읍 길안청송로  1692-29 (청송읍)","designatedDate":"20101229","typeNames":["방문요양","주야간보호"],"primarySlug":"day"},{"code":"24775000035","name":"청송보현재가노인복지센터","dong":"안덕면","address":"경상북도 청송군 안덕면 안현로  654 (안덕면)","designatedDate":"20161012","typeNames":["주야간보호"],"primarySlug":"day"},{"code":"24775000043","name":"새현서노인복지센터","dong":"현서면","address":"경상북도 청송군 현서면 금성현서로  2481 (현서면)","designatedDate":"20231025","typeNames":["방문요양","방문목욕","주야간보호"],"primarySlug":"day"},{"code":"34775000031","name":"청송노인복지센터","dong":"청송읍","address":"경상북도 청송군 청송읍 휴양단지길  36 (청송읍)","designatedDate":"20130905","typeNames":["방문요양","방문목욕","주야간보호"],"primarySlug":"day"}],"other":[{"code":"24775000023","name":"청송국민노인복지센터","dong":"청송읍","address":"경상북도 청송군 청송읍 논시골로  179 (청송읍)","designatedDate":"20100609","typeNames":[],"primarySlug":"other"},{"code":"24775000037","name":"청송농업협동조합솔빛아름재가노인복지센터","dong":"청송읍","address":"경상북도 청송군 청송읍 중앙로  240 지하1층 (청송읍)","designatedDate":"20180417","typeNames":[],"primarySlug":"other"},{"code":"24775000041","name":"신비의료기","dong":"부남면","address":"경상북도 청송군 부남면 대전로  173 (부남면)","designatedDate":"20230210","typeNames":["복지용구"],"primarySlug":"other"},{"code":"34775000028","name":"한마음방문요양센터","dong":"안덕면","address":"경상북도 청송군 안덕면 성덕댐로  1719 (안덕면)","designatedDate":"20121017","typeNames":[],"primarySlug":"other"}]};
+var TABNAME={care:'요양원',home:'방문요양',day:'주야간보호',other:'기타'};
+function card(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}
+document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab;document.querySelector('#tab-'+t+' .fclt-list').innerHTML=(allF[t]||[]).map(card).join('');this.remove()})});
+/* 읍면동 칩: 시설 목록이 allF 로 통째로 들어와 있으니 거르기만 하면 된다.
+   탭 숫자도 같이 갈아 줘야 '방문요양 (183)' 인데 3개만 보이는 꼴이 안 난다. */
+var chips=document.querySelectorAll('.dong-chip');
+chips.forEach(function(btn){btn.addEventListener('click',function(){
+var d=this.dataset.dong;
+chips.forEach(function(x){x.classList.remove('active')});this.classList.add('active');
+['care','home','day','other'].forEach(function(t){
+var box=document.querySelector('#tab-'+t+' .fclt-list');if(!box)return;
+var l=(allF[t]||[]).filter(function(f){return !d||f.dong===d});
+box.innerHTML=l.length?l.map(card).join(''):'<p class="dong-empty">'+he(d||'')+'에는 '+TABNAME[t]+'이(가) 없습니다.</p>';
+var tb=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(tb)tb.textContent=TABNAME[t]+' ('+l.length+')';
+var sm=document.querySelector('#tab-'+t+' .show-more-btn');if(sm)sm.remove();
+});
+/* 비어 있지 않은 첫 탭으로 옮겨 준다. 안 그러면 요양원 0곳인 동네를 눌렀을 때
+   빈 화면만 보이고 방문요양 15곳이 있는 줄 모른다. */
+var cur=document.querySelector('.tab-btn.active');
+if(cur&&((allF[cur.dataset.tab]||[]).filter(function(f){return !d||f.dong===d}).length===0)){
+var hit=['care','home','day','other'].filter(function(t){return (allF[t]||[]).filter(function(f){return !d||f.dong===d}).length>0})[0];
+if(hit){var b=document.querySelector('.tab-btn[data-tab="'+hit+'"]');if(b)b.click()}}
+})});
 function he(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 })();
 </script></body></html>

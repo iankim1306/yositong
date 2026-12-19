@@ -242,6 +242,15 @@ function regionCSS() {
 .seo-block h2{font-size:20px;margin:0 0 12px}.seo-block p{color:var(--ink-2);font-size:15px;line-height:1.8;margin:0 0 12px}
 .show-more-btn{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-align:center;margin-top:16px;transition:all .15s}
 .show-more-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dong-block{margin:32px 0 8px}
+.dong-block h2{font-size:20px;margin:0 0 8px}
+.dong-lead{font-size:15px;line-height:1.7;color:var(--ink-2);margin:0 0 16px}
+.dong-links{display:flex;flex-wrap:wrap;gap:8px}
+.dong-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s;font-family:inherit}
+.dong-chip:hover{border-color:var(--accent);color:var(--accent)}
+.dong-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.dong-chip.active .nb-count{color:rgba(255,255,255,.85)}
+.dong-empty{padding:24px 0;color:var(--ink-2);font-size:15px;text-align:center}
 .sido-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .sido-card{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .2s;text-decoration:none;color:inherit;display:block}
 .sido-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.05)}
@@ -420,6 +429,18 @@ function buildSigunguPage({ sido, sigungu, slug, total, care, home, day, other, 
   const allFac = JSON.stringify({ care: careList, home: homeList, day: dayList, other: otherList });
   const profile = profileFromDistribution(care, home, day, total);
 
+  // ─── 읍·면·동 묶음 ───────────────────────────────────────────────
+  // 2026-12-19 추가. 네이버 검색어를 보면 사람들이 시군구가 아니라 동네 단위로
+  // 찾는다: '향남 요양보호사 일자리시설'(CTR 50%), '안락동요양보호사구인구직'.
+  // 전용 페이지를 249개 더 만드는 대신(도어웨이로 보일 위험·갱신 부담) 이미
+  // CTR 10%인 시군구 페이지 안에서 묶어 준다. 시설 목록은 allF 로 이미 통째로
+  // 들어가 있으니 칩을 누르면 거르기만 하면 된다 — 중복 콘텐츠가 안 생긴다.
+  const dongCount = new Map();
+  for (const f of [...careList, ...homeList, ...dayList, ...otherList]) {
+    if (f.dong) dongCount.set(f.dong, (dongCount.get(f.dong) || 0) + 1);
+  }
+  const dongs = [...dongCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+
   return `<!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${title} - yositong</title>
@@ -456,6 +477,14 @@ ${regionJobs.length ? `<section class="jobs-live">
 <a href="${JOB_POST_FORM_URL}" class="jobs-cta-btn"${JOB_POST_FORM_URL.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>구인공고 무료 등록하기</a>
 <p class="jobs-cta-note">등록은 무료이며, 검토 후 해당 지역 페이지에 게시됩니다. 사업자등록이나 회원가입 없이 신청하실 수 있습니다.</p>
 </section>
+${dongs.length >= 2 ? `<div class="dong-block">
+<h2>${sigungu} 읍·면·동별 요양보호사 일자리</h2>
+<p class="dong-lead">출퇴근 거리가 곧 시급입니다. 특히 방문요양은 이동 시간이 무급인 경우가 많아, <strong>${sigungu} 안에서도 집에서 가까운 동네</strong>부터 보는 쪽이 빠릅니다. 동네를 누르면 그곳 기관만 남습니다.</p>
+<div class="dong-links">
+<button class="dong-chip active" data-dong="">${sigungu} 전체 <span class="nb-count">${total}곳</span></button>
+${dongs.map(([d, n]) => `<button class="dong-chip" data-dong="${esc(d)}">${esc(d)} <span class="nb-count">${n}곳</span></button>`).join('')}
+</div>
+</div>` : ''}
 <div class="tab-bar" id="tab-bar">
 <button class="tab-btn active" data-tab="care">요양원 (${care})</button>
 <button class="tab-btn" data-tab="home">방문요양 (${home})</button>
@@ -480,7 +509,29 @@ ${footer()}
 var tabBar=document.getElementById('tab-bar');
 tabBar.addEventListener('click',function(e){var b=e.target.closest('.tab-btn');if(!b)return;tabBar.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});document.getElementById('tab-'+b.dataset.tab).classList.add('active')});
 var allF=${allFac};
-document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab,l=allF[t]||[],c=document.querySelector('#tab-'+t+' .fclt-list');c.innerHTML=l.map(function(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}).join('');this.remove()})});
+var TABNAME={care:'요양원',home:'방문요양',day:'주야간보호',other:'기타'};
+function card(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}
+document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab;document.querySelector('#tab-'+t+' .fclt-list').innerHTML=(allF[t]||[]).map(card).join('');this.remove()})});
+/* 읍면동 칩: 시설 목록이 allF 로 통째로 들어와 있으니 거르기만 하면 된다.
+   탭 숫자도 같이 갈아 줘야 '방문요양 (183)' 인데 3개만 보이는 꼴이 안 난다. */
+var chips=document.querySelectorAll('.dong-chip');
+chips.forEach(function(btn){btn.addEventListener('click',function(){
+var d=this.dataset.dong;
+chips.forEach(function(x){x.classList.remove('active')});this.classList.add('active');
+['care','home','day','other'].forEach(function(t){
+var box=document.querySelector('#tab-'+t+' .fclt-list');if(!box)return;
+var l=(allF[t]||[]).filter(function(f){return !d||f.dong===d});
+box.innerHTML=l.length?l.map(card).join(''):'<p class="dong-empty">'+he(d||'')+'에는 '+TABNAME[t]+'이(가) 없습니다.</p>';
+var tb=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(tb)tb.textContent=TABNAME[t]+' ('+l.length+')';
+var sm=document.querySelector('#tab-'+t+' .show-more-btn');if(sm)sm.remove();
+});
+/* 비어 있지 않은 첫 탭으로 옮겨 준다. 안 그러면 요양원 0곳인 동네를 눌렀을 때
+   빈 화면만 보이고 방문요양 15곳이 있는 줄 모른다. */
+var cur=document.querySelector('.tab-btn.active');
+if(cur&&((allF[cur.dataset.tab]||[]).filter(function(f){return !d||f.dong===d}).length===0)){
+var hit=['care','home','day','other'].filter(function(t){return (allF[t]||[]).filter(function(f){return !d||f.dong===d}).length>0})[0];
+if(hit){var b=document.querySelector('.tab-btn[data-tab="'+hit+'"]');if(b)b.click()}}
+})});
 function he(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 })();
 </script></body></html>`;

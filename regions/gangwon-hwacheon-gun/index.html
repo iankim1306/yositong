@@ -73,6 +73,15 @@
 .seo-block h2{font-size:20px;margin:0 0 12px}.seo-block p{color:var(--ink-2);font-size:15px;line-height:1.8;margin:0 0 12px}
 .show-more-btn{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-align:center;margin-top:16px;transition:all .15s}
 .show-more-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dong-block{margin:32px 0 8px}
+.dong-block h2{font-size:20px;margin:0 0 8px}
+.dong-lead{font-size:15px;line-height:1.7;color:var(--ink-2);margin:0 0 16px}
+.dong-links{display:flex;flex-wrap:wrap;gap:8px}
+.dong-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s;font-family:inherit}
+.dong-chip:hover{border-color:var(--accent);color:var(--accent)}
+.dong-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.dong-chip.active .nb-count{color:rgba(255,255,255,.85)}
+.dong-empty{padding:24px 0;color:var(--ink-2);font-size:15px;text-align:center}
 .sido-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .sido-card{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .2s;text-decoration:none;color:inherit;display:block}
 .sido-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.05)}
@@ -118,6 +127,14 @@
 <a href="/contact/#job-post" class="jobs-cta-btn">구인공고 무료 등록하기</a>
 <p class="jobs-cta-note">등록은 무료이며, 검토 후 해당 지역 페이지에 게시됩니다. 사업자등록이나 회원가입 없이 신청하실 수 있습니다.</p>
 </section>
+<div class="dong-block">
+<h2>화천군 읍·면·동별 요양보호사 일자리</h2>
+<p class="dong-lead">출퇴근 거리가 곧 시급입니다. 특히 방문요양은 이동 시간이 무급인 경우가 많아, <strong>화천군 안에서도 집에서 가까운 동네</strong>부터 보는 쪽이 빠릅니다. 동네를 누르면 그곳 기관만 남습니다.</p>
+<div class="dong-links">
+<button class="dong-chip active" data-dong="">화천군 전체 <span class="nb-count">13곳</span></button>
+<button class="dong-chip" data-dong="사내면">사내면 <span class="nb-count">5곳</span></button><button class="dong-chip" data-dong="화천읍">화천읍 <span class="nb-count">3곳</span></button><button class="dong-chip" data-dong="상서면">상서면 <span class="nb-count">2곳</span></button><button class="dong-chip" data-dong="하남면">하남면 <span class="nb-count">2곳</span></button><button class="dong-chip" data-dong="간동면">간동면 <span class="nb-count">1곳</span></button>
+</div>
+</div>
 <div class="tab-bar" id="tab-bar">
 <button class="tab-btn active" data-tab="care">요양원 (7)</button>
 <button class="tab-btn" data-tab="home">방문요양 (4)</button>
@@ -163,8 +180,30 @@
 (function(){
 var tabBar=document.getElementById('tab-bar');
 tabBar.addEventListener('click',function(e){var b=e.target.closest('.tab-btn');if(!b)return;tabBar.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});document.getElementById('tab-'+b.dataset.tab).classList.add('active')});
-var allF={"care":[{"code":"14279000001","name":"임마누엘요양원","address":"강원특별자치도 화천군 사내면 수피령로  412-45 (사내면)","designatedDate":"20080620","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14279000002","name":"화천 원광 보은의 집","address":"강원특별자치도 화천군 하남면 춘화로  2601 (하남면)","designatedDate":"20080620","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14279000017","name":"다온요양원","address":"강원특별자치도 화천군 상서면 장촌리길  81-1 (상서면)","designatedDate":"20130226","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14279000018","name":"부모사랑요양원","address":"강원특별자치도 화천군 사내면 수피령로  930-38 (사내면)","designatedDate":"20140623","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14279000022","name":"해안의집","address":"강원특별자치도 화천군 화천읍 백암산로  158-53 (화천읍)","designatedDate":"20160601","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14279000023","name":"카네이션요양원","address":"강원특별자치도 화천군 상서면 구둔지길  27 (상서면)","designatedDate":"20170801","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"15179000032","name":"화천군 치매전담형 종합노인요양시설 공동생활가정","address":"강원특별자치도 화천군 사내면 포화로  1137-32 2층 (사내면)","designatedDate":"20250818","typeNames":["치매전담형 노인요양공동생활가정"],"primarySlug":"care"}],"home":[{"code":"25179000028","name":"동행재가복지센터 사내지점","address":"강원특별자치도 화천군 사내면 사내로4길  28 (사내면)","designatedDate":"20231106","typeNames":["방문요양","방문간호"],"primarySlug":"home"},{"code":"25179000029","name":"동행재가복지센터 화천점","address":"강원특별자치도 화천군 화천읍 산수화로1길  22-9 (화천읍)","designatedDate":"20241121","typeNames":["방문요양"],"primarySlug":"home"},{"code":"25179000030","name":"강원화천지역자활센터 부설 화천통합돌봄지원센터","address":"강원특별자치도 화천군 화천읍 산수화로  45-30 (화천읍)","designatedDate":"20250101","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"25179000031","name":"예재가복지센터","address":"강원특별자치도 화천군 간동면 파로호로  1177 (간동면)","designatedDate":"20250319","typeNames":["방문요양","방문목욕"],"primarySlug":"home"}],"day":[{"code":"24279000026","name":"화천재가노인복지센터","address":"강원특별자치도 화천군 하남면 춘화로  3370 (하남면)","designatedDate":"20181224","typeNames":["주야간보호"],"primarySlug":"day"},{"code":"25179000033","name":"화천군 치매전담형 종합노인요양시설 주간보호센터","address":"강원특별자치도 화천군 사내면 포화로  1137-32 1층 (사내면)","designatedDate":"20250818","typeNames":["주야간보호","주야간보호 내 치매전담"],"primarySlug":"day"}],"other":[]};
-document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab,l=allF[t]||[],c=document.querySelector('#tab-'+t+' .fclt-list');c.innerHTML=l.map(function(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}).join('');this.remove()})});
+var allF={"care":[{"code":"14279000001","name":"임마누엘요양원","dong":"사내면","address":"강원특별자치도 화천군 사내면 수피령로  412-45 (사내면)","designatedDate":"20080620","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14279000002","name":"화천 원광 보은의 집","dong":"하남면","address":"강원특별자치도 화천군 하남면 춘화로  2601 (하남면)","designatedDate":"20080620","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14279000017","name":"다온요양원","dong":"상서면","address":"강원특별자치도 화천군 상서면 장촌리길  81-1 (상서면)","designatedDate":"20130226","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14279000018","name":"부모사랑요양원","dong":"사내면","address":"강원특별자치도 화천군 사내면 수피령로  930-38 (사내면)","designatedDate":"20140623","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14279000022","name":"해안의집","dong":"화천읍","address":"강원특별자치도 화천군 화천읍 백암산로  158-53 (화천읍)","designatedDate":"20160601","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14279000023","name":"카네이션요양원","dong":"상서면","address":"강원특별자치도 화천군 상서면 구둔지길  27 (상서면)","designatedDate":"20170801","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"15179000032","name":"화천군 치매전담형 종합노인요양시설 공동생활가정","dong":"사내면","address":"강원특별자치도 화천군 사내면 포화로  1137-32 2층 (사내면)","designatedDate":"20250818","typeNames":["치매전담형 노인요양공동생활가정"],"primarySlug":"care"}],"home":[{"code":"25179000028","name":"동행재가복지센터 사내지점","dong":"사내면","address":"강원특별자치도 화천군 사내면 사내로4길  28 (사내면)","designatedDate":"20231106","typeNames":["방문요양","방문간호"],"primarySlug":"home"},{"code":"25179000029","name":"동행재가복지센터 화천점","dong":"화천읍","address":"강원특별자치도 화천군 화천읍 산수화로1길  22-9 (화천읍)","designatedDate":"20241121","typeNames":["방문요양"],"primarySlug":"home"},{"code":"25179000030","name":"강원화천지역자활센터 부설 화천통합돌봄지원센터","dong":"화천읍","address":"강원특별자치도 화천군 화천읍 산수화로  45-30 (화천읍)","designatedDate":"20250101","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"25179000031","name":"예재가복지센터","dong":"간동면","address":"강원특별자치도 화천군 간동면 파로호로  1177 (간동면)","designatedDate":"20250319","typeNames":["방문요양","방문목욕"],"primarySlug":"home"}],"day":[{"code":"24279000026","name":"화천재가노인복지센터","dong":"하남면","address":"강원특별자치도 화천군 하남면 춘화로  3370 (하남면)","designatedDate":"20181224","typeNames":["주야간보호"],"primarySlug":"day"},{"code":"25179000033","name":"화천군 치매전담형 종합노인요양시설 주간보호센터","dong":"사내면","address":"강원특별자치도 화천군 사내면 포화로  1137-32 1층 (사내면)","designatedDate":"20250818","typeNames":["주야간보호","주야간보호 내 치매전담"],"primarySlug":"day"}],"other":[]};
+var TABNAME={care:'요양원',home:'방문요양',day:'주야간보호',other:'기타'};
+function card(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}
+document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab;document.querySelector('#tab-'+t+' .fclt-list').innerHTML=(allF[t]||[]).map(card).join('');this.remove()})});
+/* 읍면동 칩: 시설 목록이 allF 로 통째로 들어와 있으니 거르기만 하면 된다.
+   탭 숫자도 같이 갈아 줘야 '방문요양 (183)' 인데 3개만 보이는 꼴이 안 난다. */
+var chips=document.querySelectorAll('.dong-chip');
+chips.forEach(function(btn){btn.addEventListener('click',function(){
+var d=this.dataset.dong;
+chips.forEach(function(x){x.classList.remove('active')});this.classList.add('active');
+['care','home','day','other'].forEach(function(t){
+var box=document.querySelector('#tab-'+t+' .fclt-list');if(!box)return;
+var l=(allF[t]||[]).filter(function(f){return !d||f.dong===d});
+box.innerHTML=l.length?l.map(card).join(''):'<p class="dong-empty">'+he(d||'')+'에는 '+TABNAME[t]+'이(가) 없습니다.</p>';
+var tb=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(tb)tb.textContent=TABNAME[t]+' ('+l.length+')';
+var sm=document.querySelector('#tab-'+t+' .show-more-btn');if(sm)sm.remove();
+});
+/* 비어 있지 않은 첫 탭으로 옮겨 준다. 안 그러면 요양원 0곳인 동네를 눌렀을 때
+   빈 화면만 보이고 방문요양 15곳이 있는 줄 모른다. */
+var cur=document.querySelector('.tab-btn.active');
+if(cur&&((allF[cur.dataset.tab]||[]).filter(function(f){return !d||f.dong===d}).length===0)){
+var hit=['care','home','day','other'].filter(function(t){return (allF[t]||[]).filter(function(f){return !d||f.dong===d}).length>0})[0];
+if(hit){var b=document.querySelector('.tab-btn[data-tab="'+hit+'"]');if(b)b.click()}}
+})});
 function he(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 })();
 </script></body></html>

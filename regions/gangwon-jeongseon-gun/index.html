@@ -73,6 +73,15 @@
 .seo-block h2{font-size:20px;margin:0 0 12px}.seo-block p{color:var(--ink-2);font-size:15px;line-height:1.8;margin:0 0 12px}
 .show-more-btn{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-align:center;margin-top:16px;transition:all .15s}
 .show-more-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dong-block{margin:32px 0 8px}
+.dong-block h2{font-size:20px;margin:0 0 8px}
+.dong-lead{font-size:15px;line-height:1.7;color:var(--ink-2);margin:0 0 16px}
+.dong-links{display:flex;flex-wrap:wrap;gap:8px}
+.dong-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s;font-family:inherit}
+.dong-chip:hover{border-color:var(--accent);color:var(--accent)}
+.dong-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.dong-chip.active .nb-count{color:rgba(255,255,255,.85)}
+.dong-empty{padding:24px 0;color:var(--ink-2);font-size:15px;text-align:center}
 .sido-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .sido-card{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .2s;text-decoration:none;color:inherit;display:block}
 .sido-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.05)}
@@ -118,6 +127,14 @@
 <a href="/contact/#job-post" class="jobs-cta-btn">구인공고 무료 등록하기</a>
 <p class="jobs-cta-note">등록은 무료이며, 검토 후 해당 지역 페이지에 게시됩니다. 사업자등록이나 회원가입 없이 신청하실 수 있습니다.</p>
 </section>
+<div class="dong-block">
+<h2>정선군 읍·면·동별 요양보호사 일자리</h2>
+<p class="dong-lead">출퇴근 거리가 곧 시급입니다. 특히 방문요양은 이동 시간이 무급인 경우가 많아, <strong>정선군 안에서도 집에서 가까운 동네</strong>부터 보는 쪽이 빠릅니다. 동네를 누르면 그곳 기관만 남습니다.</p>
+<div class="dong-links">
+<button class="dong-chip active" data-dong="">정선군 전체 <span class="nb-count">16곳</span></button>
+<button class="dong-chip" data-dong="임계면">임계면 <span class="nb-count">5곳</span></button><button class="dong-chip" data-dong="정선읍">정선읍 <span class="nb-count">5곳</span></button><button class="dong-chip" data-dong="북평면">북평면 <span class="nb-count">3곳</span></button><button class="dong-chip" data-dong="고한읍">고한읍 <span class="nb-count">1곳</span></button><button class="dong-chip" data-dong="남면">남면 <span class="nb-count">1곳</span></button><button class="dong-chip" data-dong="여량면">여량면 <span class="nb-count">1곳</span></button>
+</div>
+</div>
 <div class="tab-bar" id="tab-bar">
 <button class="tab-btn active" data-tab="care">요양원 (7)</button>
 <button class="tab-btn" data-tab="home">방문요양 (8)</button>
@@ -166,8 +183,30 @@
 (function(){
 var tabBar=document.getElementById('tab-bar');
 tabBar.addEventListener('click',function(e){var b=e.target.closest('.tab-btn');if(!b)return;tabBar.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});document.getElementById('tab-'+b.dataset.tab).classList.add('active')});
-var allF={"care":[{"code":"14277000003","name":"새별이요양원","address":"강원특별자치도 정선군 임계면 새벼리길  83-27 (임계면)","designatedDate":"20080609","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14277000005","name":"벧엘동산","address":"강원특별자치도 정선군 임계면 월루길  446 (임계면)","designatedDate":"20080619","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14277000010","name":"정선군노인요양원","address":"강원특별자치도 정선군 정선읍 와평2길  1-77 (정선읍)","designatedDate":"20080625","typeNames":["노인요양시설","치매전담실(가형)"],"primarySlug":"care"},{"code":"14277000020","name":"정선효도마을","address":"강원특별자치도 정선군 임계면 평양마을길  204 (임계면)","designatedDate":"20110601","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14277000026","name":"정선실버하우스요양원","address":"강원특별자치도 정선군 북평면 송석길  287-30 (북평면)","designatedDate":"20131128","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14277000039","name":"안심노인통합지원센터","address":"강원특별자치도 정선군 고한읍 고한9길  26 (고한읍)","designatedDate":"20220330","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"15177000047","name":"나전요양원","address":"강원특별자치도 정선군 북평면 서동로  2049 (북평면)","designatedDate":"20250801","typeNames":["노인요양공동생활가정"],"primarySlug":"care"}],"home":[{"code":"24277000034","name":"천사의미소 방문요양센터","address":"강원특별자치도 정선군 정선읍 애산로  179 (정선읍)","designatedDate":"20200217","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"24277000036","name":"삼육재가복지센터","address":"강원특별자치도 정선군 임계면 백두대간로  1369 (임계면)","designatedDate":"20200507","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"24277000037","name":"온누리재가방문요양센터","address":"강원특별자치도 정선군 남면 도원2길  13 (남면)","designatedDate":"20210310","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"24277000038","name":"에덴재가복지센터","address":"강원특별자치도 정선군 임계면 서동로  4545 (임계면)","designatedDate":"20210617","typeNames":["방문요양"],"primarySlug":"home"},{"code":"25177000046","name":"여량방문요양센터","address":"강원특별자치도 정선군 여량면 여량3길  69 (여량면)","designatedDate":"20231208","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"25177000048","name":"수호천사 방문요양센터","address":"강원특별자치도 정선군 북평면 서동로  2049 (북평면)","designatedDate":"20250801","typeNames":["방문요양"],"primarySlug":"home"},{"code":"34277000015","name":"정선돌봄서비스센터","address":"강원특별자치도 정선군 정선읍 애산로  159 (정선읍)","designatedDate":"20100610","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"34277000032","name":"사랑돌봄재가복지센터","address":"강원특별자치도 정선군 정선읍 비봉안길  33 (정선읍)","designatedDate":"20180816","typeNames":["방문요양"],"primarySlug":"home"}],"day":[],"other":[{"code":"34277000012","name":"영지의료기종합상사","address":"강원특별자치도 정선군 정선읍 봉양7길  49 (정선읍)","designatedDate":"20090813","typeNames":[],"primarySlug":"other"}]};
-document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab,l=allF[t]||[],c=document.querySelector('#tab-'+t+' .fclt-list');c.innerHTML=l.map(function(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}).join('');this.remove()})});
+var allF={"care":[{"code":"14277000003","name":"새별이요양원","dong":"임계면","address":"강원특별자치도 정선군 임계면 새벼리길  83-27 (임계면)","designatedDate":"20080609","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14277000005","name":"벧엘동산","dong":"임계면","address":"강원특별자치도 정선군 임계면 월루길  446 (임계면)","designatedDate":"20080619","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14277000010","name":"정선군노인요양원","dong":"정선읍","address":"강원특별자치도 정선군 정선읍 와평2길  1-77 (정선읍)","designatedDate":"20080625","typeNames":["노인요양시설","치매전담실(가형)"],"primarySlug":"care"},{"code":"14277000020","name":"정선효도마을","dong":"임계면","address":"강원특별자치도 정선군 임계면 평양마을길  204 (임계면)","designatedDate":"20110601","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"14277000026","name":"정선실버하우스요양원","dong":"북평면","address":"강원특별자치도 정선군 북평면 송석길  287-30 (북평면)","designatedDate":"20131128","typeNames":["노인요양시설"],"primarySlug":"care"},{"code":"14277000039","name":"안심노인통합지원센터","dong":"고한읍","address":"강원특별자치도 정선군 고한읍 고한9길  26 (고한읍)","designatedDate":"20220330","typeNames":["노인요양공동생활가정"],"primarySlug":"care"},{"code":"15177000047","name":"나전요양원","dong":"북평면","address":"강원특별자치도 정선군 북평면 서동로  2049 (북평면)","designatedDate":"20250801","typeNames":["노인요양공동생활가정"],"primarySlug":"care"}],"home":[{"code":"24277000034","name":"천사의미소 방문요양센터","dong":"정선읍","address":"강원특별자치도 정선군 정선읍 애산로  179 (정선읍)","designatedDate":"20200217","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"24277000036","name":"삼육재가복지센터","dong":"임계면","address":"강원특별자치도 정선군 임계면 백두대간로  1369 (임계면)","designatedDate":"20200507","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"24277000037","name":"온누리재가방문요양센터","dong":"남면","address":"강원특별자치도 정선군 남면 도원2길  13 (남면)","designatedDate":"20210310","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"24277000038","name":"에덴재가복지센터","dong":"임계면","address":"강원특별자치도 정선군 임계면 서동로  4545 (임계면)","designatedDate":"20210617","typeNames":["방문요양"],"primarySlug":"home"},{"code":"25177000046","name":"여량방문요양센터","dong":"여량면","address":"강원특별자치도 정선군 여량면 여량3길  69 (여량면)","designatedDate":"20231208","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"25177000048","name":"수호천사 방문요양센터","dong":"북평면","address":"강원특별자치도 정선군 북평면 서동로  2049 (북평면)","designatedDate":"20250801","typeNames":["방문요양"],"primarySlug":"home"},{"code":"34277000015","name":"정선돌봄서비스센터","dong":"정선읍","address":"강원특별자치도 정선군 정선읍 애산로  159 (정선읍)","designatedDate":"20100610","typeNames":["방문요양","방문목욕"],"primarySlug":"home"},{"code":"34277000032","name":"사랑돌봄재가복지센터","dong":"정선읍","address":"강원특별자치도 정선군 정선읍 비봉안길  33 (정선읍)","designatedDate":"20180816","typeNames":["방문요양"],"primarySlug":"home"}],"day":[],"other":[{"code":"34277000012","name":"영지의료기종합상사","dong":"정선읍","address":"강원특별자치도 정선군 정선읍 봉양7길  49 (정선읍)","designatedDate":"20090813","typeNames":[],"primarySlug":"other"}]};
+var TABNAME={care:'요양원',home:'방문요양',day:'주야간보호',other:'기타'};
+function card(f){var sc=f.primarySlug||'other',th=(f.typeNames||[]).slice(0,3).map(function(t){return'<span class="fclt-type-tag '+sc+'">'+he(t)+'</span>'}).join(''),ds=f.designatedDate?f.designatedDate.slice(0,4)+'.'+f.designatedDate.slice(4,6)+'.'+f.designatedDate.slice(6,8):'';return'<div class="fclt-card"><h3>'+he(f.name)+'</h3><div class="fclt-meta"><img src="/assets/icons/pin.svg" alt="" loading="lazy" decoding="async">'+he(f.address||'')+'</div>'+(ds?'<div class="fclt-meta"><img src="/assets/icons/calendar.svg" alt="" loading="lazy" decoding="async">지정일 '+ds+'</div>':'')+'<div class="fclt-types">'+th+'</div></div>'}
+document.querySelectorAll('.show-more-btn').forEach(function(btn){btn.addEventListener('click',function(){var t=this.dataset.tab;document.querySelector('#tab-'+t+' .fclt-list').innerHTML=(allF[t]||[]).map(card).join('');this.remove()})});
+/* 읍면동 칩: 시설 목록이 allF 로 통째로 들어와 있으니 거르기만 하면 된다.
+   탭 숫자도 같이 갈아 줘야 '방문요양 (183)' 인데 3개만 보이는 꼴이 안 난다. */
+var chips=document.querySelectorAll('.dong-chip');
+chips.forEach(function(btn){btn.addEventListener('click',function(){
+var d=this.dataset.dong;
+chips.forEach(function(x){x.classList.remove('active')});this.classList.add('active');
+['care','home','day','other'].forEach(function(t){
+var box=document.querySelector('#tab-'+t+' .fclt-list');if(!box)return;
+var l=(allF[t]||[]).filter(function(f){return !d||f.dong===d});
+box.innerHTML=l.length?l.map(card).join(''):'<p class="dong-empty">'+he(d||'')+'에는 '+TABNAME[t]+'이(가) 없습니다.</p>';
+var tb=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(tb)tb.textContent=TABNAME[t]+' ('+l.length+')';
+var sm=document.querySelector('#tab-'+t+' .show-more-btn');if(sm)sm.remove();
+});
+/* 비어 있지 않은 첫 탭으로 옮겨 준다. 안 그러면 요양원 0곳인 동네를 눌렀을 때
+   빈 화면만 보이고 방문요양 15곳이 있는 줄 모른다. */
+var cur=document.querySelector('.tab-btn.active');
+if(cur&&((allF[cur.dataset.tab]||[]).filter(function(f){return !d||f.dong===d}).length===0)){
+var hit=['care','home','day','other'].filter(function(t){return (allF[t]||[]).filter(function(f){return !d||f.dong===d}).length>0})[0];
+if(hit){var b=document.querySelector('.tab-btn[data-tab="'+hit+'"]');if(b)b.click()}}
+})});
 function he(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 })();
 </script></body></html>

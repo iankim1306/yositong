@@ -121,6 +121,23 @@ for (let i = 1; i < mainRows.length; i++) {
   // 주소까지 망가진 행은 지역을 특정할 수 없다. 버린다(로그에 남긴다).
   if (!sido || !sigungu) { unplaceable.push(`${name} | ${address || '(주소 없음)'}`); continue; }
 
+  // ─── 읍·면·동 ───────────────────────────────────────────────────
+  // 2026-12-19 추가. 네이버에서 '향남 요양보호사 일자리'(CTR 50%),
+  // '안락동요양보호사구인구직' 같은 읍면동 검색이 들어오는데 시군구 페이지가
+  // 주소 텍스트로 얻어걸려 받고 있었다. 묶어서 보여 주려고 꺼낸다.
+  //
+  // 🔴 주소 문자열을 정규식으로 긁으면 안 된다. '인천 남동구'의 '남동',
+  //    '안동시'의 '안동'이 읍면동으로 잡혀 상위권이 전부 오탐이 된다.
+  //    6열(시도 시군구 법정동명)이 정답지다.
+  // 꼬리가 늘 법정동인 것도 아니다('대구광역시 달성군 화원읍  00').
+  // 그래서 읍/면/동으로 끝나는 마지막 토막을 고른다.
+  let dong = '';
+  for (const tok of regionFullName.split(/\s+/)) {
+    if (/[읍면동]$/.test(tok)) dong = tok;
+  }
+  // 세종은 동이 시군구 자리에 온다 → 같은 이름을 두 번 보여 주지 않는다.
+  if (dong === sigungu) dong = '';
+
   // 기관유형 코드들
   const typeCodesSet = codeToTypes.get(code) || new Set();
   const typeCodes = [...typeCodesSet];
@@ -158,6 +175,7 @@ for (let i = 1; i < mainRows.length; i++) {
     zipcode,
     sido,
     sigungu,
+    dong,
     address,
     designatedDate,
     registeredDate,
@@ -199,6 +217,7 @@ for (const f of facilities) {
   bySigungu[key].facilities.push({
     code: f.code,
     name: f.name,
+    dong: f.dong,
     address: f.address,
     designatedDate: f.designatedDate,
     typeNames: f.typeNames,
