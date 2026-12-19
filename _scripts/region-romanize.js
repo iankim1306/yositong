@@ -112,6 +112,10 @@ export const SIGUNGU_SLUGS = {
     '아름동': 'areum-dong', '연동면': 'yeondong-myeon', '연서면': 'yeonseo-myeon',
     '장군면': 'janggun-myeon', '전동면': 'jeondong-myeon', '전의면': 'jeonui-myeon',
     '조치원읍': 'jochiwon-eup', '종촌동': 'jongchon-dong',
+    // 2026-12-19 추가. 2026-06 데이터에서 새로 등장. 빠져 있으면 한글 slug 폴더가
+    // 그대로 만들어진다(세종은 동이 시군구 자리에 온다). 반기마다 새 동이 생길 수
+    // 있으니 빌드 후 regions/ 에 한글 폴더가 없는지 확인할 것.
+    '어진동': 'eojin-dong', '한솔동': 'hansol-dong',
   },
   // ━━━ 경기 (31시군) ━━━
   '경기': {

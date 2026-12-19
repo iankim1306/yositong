@@ -19,7 +19,7 @@ const ROOT = resolve(__dirname, '..');
 const XLSX = (await import('xlsx')).default ?? (await import('xlsx'));
 
 // ─── 설정 ───
-const EXCEL_PATH = resolve('C:/Users/hadam/Downloads/국민건강보험공단_장기요양기관 시설별 현황_20250401.xlsx');
+const EXCEL_PATH = resolve('C:/Users/hadam/Downloads/국민건강보험공단_장기요양기관 시설별 현황_20260610.xlsx');
 const FACILITY_TYPES_PATH = resolve(ROOT, 'data/facility-types.json');
 const OUT_ALL = resolve(ROOT, 'data/facilities.json');
 const OUT_BY_SIGUNGU = resolve(ROOT, 'data/facilities-by-sigungu.json');
@@ -81,6 +81,7 @@ for (let i = 1; i < typeRows.length; i++) {
 console.log('\n▶ 데이터 정규화 중...');
 const facilities = [];
 const seenCodes = new Set();
+const unplaceable = [];   // 주소가 망가져 지역을 못 정한 기관
 
 for (let i = 1; i < mainRows.length; i++) {
   const row = mainRows[i];
@@ -100,8 +101,25 @@ for (let i = 1; i < mainRows.length; i++) {
   // 지역 정보 파싱
   const regionParts = regionFullName.split(/\s+/);
   const sidoFull = regionParts[0] || '';
-  const sido = sidoFullToShort[sidoFull] || sidoShortMap[sidoCode] || sidoFull;
-  const sigungu = regionParts[1] || '';
+  // 2026-12-19 추가. 6열(시도 시군구 법정동명)이 비거나 낡은 행이 섞여 들어온다.
+  // 2026-06 판에서 6건: 6열이 통째로 빈 행 3건, 시군구만 빈 행 2건,
+  // '인천 남구'(2018년 미추홀구로 개편되어 지금은 없는 구) 1건.
+  // 버리면 멀쩡한 기관이 사라지고, 두면 1곳짜리 가짜 지역 페이지가 생긴다
+  // (빌드 쪽에 최소 시설 수 조건이 없다). 9열(상세주소)이 대개 정확하므로
+  // 거기서 다시 뽑는다.
+  const addrParts = address.split(/\s+/);
+  let sido = sidoFullToShort[sidoFull] || sidoShortMap[sidoCode] || sidoFull;
+  if (!sido) sido = sidoFullToShort[addrParts[0]] || '';
+
+  let sigungu = regionParts[1] || '';
+  if (!sigungu) sigungu = addrParts[1] || '';   // '인천광역시 미추홀구 …' → '미추홀구'
+
+  // 폐지·개편된 행정구역 이름 보정
+  const RENAMED = { '인천|남구': '미추홀구' };
+  sigungu = RENAMED[`${sido}|${sigungu}`] || sigungu;
+
+  // 주소까지 망가진 행은 지역을 특정할 수 없다. 버린다(로그에 남긴다).
+  if (!sido || !sigungu) { unplaceable.push(`${name} | ${address || '(주소 없음)'}`); continue; }
 
   // 기관유형 코드들
   const typeCodesSet = codeToTypes.get(code) || new Set();
@@ -220,3 +238,23 @@ console.log(`  주야간보호:    ${totalDay.toLocaleString()}`);
 console.log(`  기타:          ${totalOther.toLocaleString()}`);
 console.log(`  시군구 그룹:   ${Object.keys(result).length}`);
 console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+// ─── 쓰레기 그룹 경고 ───────────────────────────────────────────────
+// 반기마다 새 엑셀을 받는데, 주소 필드가 낡거나 빈 행이 섞여 들어오면
+// 1~2곳짜리 가짜 지역이 생기고 그게 그대로 페이지가 된다(빌드에 최소
+// 조건이 없다). 다음 사람이 눈으로 찾지 않도록 여기서 띄운다.
+// 세종시는 동이 시군구 자리에 오므로 1곳짜리가 정상이다 → 제외.
+const suspicious = Object.keys(result)
+  .filter(k => !k.startsWith('세종-') && result[k].total <= 2)
+  .map(k => `${k}(${result[k].total}곳)`);
+if (suspicious.length) {
+  console.log('\n⚠️  시설 2곳 이하 그룹 — 주소 오류일 수 있으니 확인할 것:');
+  suspicious.forEach(s => console.log('   ' + s));
+} else {
+  console.log('\n✓ 시설 2곳 이하인 수상한 그룹 없음 (세종 제외)');
+}
+
+if (unplaceable.length) {
+  console.log(`\n⚠️  지역을 특정 못해 제외한 기관 ${unplaceable.length}곳 (주소 자체가 망가진 행):`);
+  unplaceable.forEach(s => console.log('   ' + s));
+}

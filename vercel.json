@@ -73,6 +73,11 @@
       "source": "/jobs/:path*",
       "destination": "/regions",
       "permanent": true
+    },
+    {
+      "source": "/regions/sejong-sanul-dong",
+      "destination": "/regions/sejong",
+      "permanent": true
     }
   ]
 }

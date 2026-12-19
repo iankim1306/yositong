@@ -639,3 +639,19 @@ ${blocks}
 ${footer()}
 </body></html>`;
 }
+
+// ─── 한글 slug 감시 ─────────────────────────────────────────────────
+// region-romanize.js 의 변환표에 없는 지명이 들어오면 한글 폴더가 그대로
+// 만들어진다(2026-06 데이터의 세종 어진동·한솔동이 그랬다). 한글 경로는
+// Vercel 리다이렉트에서 퍼센트 인코딩 문제를 일으키니 즉시 드러나게 한다.
+{
+  const { readdirSync } = await import('fs');
+  const bad = readdirSync(new URL('../regions/', import.meta.url))
+    .filter(n => /[가-힣]/.test(n));
+  if (bad.length) {
+    console.log('\n⚠️  한글 slug 폴더가 생겼다 — region-romanize.js 에 지명을 추가할 것:');
+    bad.forEach(n => console.log('   regions/' + n));
+  } else {
+    console.log('\n✓ 한글 slug 폴더 없음');
+  }
+}

@@ -16,3 +16,4 @@ _scripts/refresh-jobs.log
 _scripts/.*
 _scripts/coupang/_raw.json
 _scripts/coupang/_final.json
+data/facilities.json
